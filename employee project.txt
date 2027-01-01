@@ -1,0 +1,62 @@
+This example creates Student Management API using:
+
+Django 
+Django REST Framework (DRF)
+MySQL
+CRUD Operations
+Create 
+Read 
+Update 
+Delete
+
+Step 1: Create Virtual Environment 
+python -m venv .venv
+go inside venv (new terminal)
+venv\Scripts\activate # To activate 
+
+Step2: Install Packages 
+python -m pip install "django==5.2.*"
+python -m pip install djangorestframework
+python -m pip install mysqlclient
+
+verify - 
+python -m pip freeze
+
+Step 3: Craate Project
+django-admin startproject employee_project
+cd employee_project
+
+step 4: Create App
+python manage.py startapp employee
+
+Step 5: Create MySQL Database 
+CREATE DATABASE employee_db;
+
+Step 6: Configure Database 
+employee_project/settings.py 
+
+DATABASES = {
+    'default' : {
+        'ENGINE': 'django.db.backends.mysql',
+        'NAME': 'employee_db',
+        'USER': 'root',
+        'PASSWORD': 'Rishikesh@18',
+        'HOST': 'localhost',
+        'PORT': '3306'
+    }
+}
+
+Step 7: Register Installed Apps 
+INSTALLED_APPS = [
+    'django.contrib.admin',
+    'django.contrib.auth',
+    'django.contrib.contenttypes',
+    'django.contrib.sessions',
+    'django.contrib.messages',
+    'django.contrib.staticfiles',
+
+    'rest_framework',
+    'employee',
+]
+
+

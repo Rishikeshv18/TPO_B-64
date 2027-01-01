@@ -1,0 +1,163 @@
+This example creates Student Management API using:
+
+Django 
+Django REST Framework (DRF)
+MySQL
+CRUD Operations
+Create 
+Read 
+Update 
+Delete
+
+Step 1: Create Virtual Environment 
+python -m venv .venv
+go inside venv (new terminal)
+venv\Scripts\activate #activate 
+
+Step2: Install Packages 
+python -m pip install "django==5.2.*"
+pip install djangorestframework
+pip install mysqlclient
+
+verify - 
+pip freeze
+
+Step 3: Craete Project
+django-admin startproject student crud
+cd student_crud 
+
+Step 4: Create App
+python manage.py startapp studentsApi
+
+Step 5: Create MySQL Database 
+CREATE DATABASE studentdb;
+
+Step 6: Configure Database 
+student_crud/settings.py 
+
+DATABASES = {
+    'default' : {
+        'ENGINE': 'django.db.backends.mysql',
+        'NAME': 'studentdb',
+        'USER': 'root',
+        'PASSWORD': 'Thore@100',
+        'HOST': 'localhost',
+        'PORT': '3306'
+    }
+}
+
+Step 7: Register Installed Apps 
+INSTALLED_APPS = [
+    'django.contrib.admin',
+    'django.contrib.auth',
+    'django.contrib.contenttypes',
+    'django.contrib.sessions',
+    'django.contrib.messages',
+    'django.contrib.staticfiles',
+
+    'rest_framework',
+    'studentsApi',
+]
+
+Step 8: Create Model
+studentsApi --> models.py
+
+from django.db import models
+
+class StudentEntity(models.Model):
+    name = models.CharField(max_length = 100)
+    email = models.EmailField(unique = True)
+    course = models.CharField(max_length = 100)
+    age = models.IntegerField()
+
+    def __str__(self):
+        return self.name
+
+execute migrations commands-
+python manage.py makemigrations
+python manage.py migrate 
+    
+Step 9: Create Serializer 
+studentsApi --> serializers.py 
+
+from rest_framework import serializers
+from .models import StudentEntity
+
+class StudentEntitySerializer(serializers.ModelSerializer):
+    class Meta:
+        model = StudentEntity
+        fields = '__all__' #fields that need to seriaze, mention here __all__ will is 
+
+Step 10: Create Views 
+studentsApi --> views.py
+
+from rest_framework import viewsets 
+from .models import StudentEntity 
+from .serializers import StudentEntitySerializer
+
+class StudentViewSet(viewsets.ModelViewSet):
+
+    queryset = StudentEntity.objects.all()
+    serializer_class = StudentEntitySerializer
+
+ # info(just an info dont have to do this )
+    GET     -> Read all
+GET(id)     -> Read One
+POST        -> Create
+PUT         -> Update 
+PATCH       -> Partial Update
+DELETE      -> Delete 
+
+Step 11: Configure(Create) App URLs 
+studentsApi--> urls.py
+
+from django.urls import path, include 
+from rest_framework.routers import DefaultRouter
+from .views import StudentViewSet
+
+router = DefaultRouter()
+router.register(r'studentsApi', StudentViewSet)
+
+urlpatterns = [
+    path('', include(router.urls)),
+]
+
+Step 12: Main URL Configuration
+student_crud --> urls.py(replace from whats already there )
+
+from django.contrib import admin
+from django.urls import path, include
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('api/', include('studentsApi.urls')),
+]
+
+Step 13: Register Model in Admin
+admin.py
+from django.contrib import admin
+from .models import StudentEntity 
+
+admin.site.register(StudentEntity)
+
+Step 14: Create Migrations
+python manage.py makemigrations
+
+Step 15: Apply Migrations
+python manage.py migrate 
+
+Step 16: Create Superuser
+python manage.py createsuperuser
+Username: Rishi     
+Email address: rishi@gmail.com
+Password: rishi
+
+Step 17: Run Server
+python manage.py runserver
+API Endpoints
+GET All Students 
+GET 
+http://127.0.0.1:8000/api/studentsApi/
+
+GET Single Student 
+GET

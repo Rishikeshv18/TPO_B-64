@@ -1,0 +1,140 @@
+Book Management System 
+ overview
+ Each book contains the following fields:
+•	Book name
+•	Author
+•	Publisher
+•	Year
+
+ CRUD: Create, Read, Update and Delete.
+2. Create the project folder
+1. Open Visual Studio Code.
+2. Select File → Open Folder.
+3. Create and open a folder named book_management_system.
+4. Open the VS Code terminal 
+3. Create and activate a virtual environment
+
+Run these commands in the VS Code terminal, one at a time:
+
+1.python -m venv .venv
+2..\.venv\Scripts\Activate.ps1(To activate the environment)
+
+With (.venv) active, run:
+3.python -m pip install --upgrade pip (optional)
+4.python -m pip install django
+5.python -m django --version
+6.python -m django startproject config .
+7.python manage.py startapp books
+ book_management_system (the folder name). 
+8. Open config/settings.py. (Register the books app)
+	Add 'books' inside INSTALLED_APPS:
+		'books',
+
+9.Open books/models.py #Create the Book model
+	add:
+	from django.db import models
+
+		class Book(models.Model):
+    		book_name = models.CharField(max_length=100)
+    		author = models.CharField(max_length=100)
+    		publisher = models.CharField(max_length=100)
+    		year = models.IntegerField()
+
+    		def __str__(self):
+        	return self.book_name
+
+10. python manage.py makemigrations #Create the database tables
+11. python manage.py migrate
+
+12. Create books/forms.py #Create the form
+	add:
+	from django import forms
+	from .models import Book
+
+	class BookForm(forms.ModelForm):
+    		class Meta:
+       		model = Book
+        	fields = ['book_name', 'author', 'publisher', 'year']
+
+13. books/views.py, #Create the views
+	 create four view functions:
+ book_list, add_book, update_book and delete_book. 
+These handle displaying, adding, editing and deleting book records. Use Django's render, redirect and get_object_or_404 shortcuts, the Book model and BookForm.
+
+14. Configure the URLs
+Create books/urls.py 
+and connect the following routes to the matching view functions:
+
+•	''  → book_list
+•	'add/'  → add_book
+•	'update/<int:id>/'  → update_book
+•	'delete/<int:id>/'  → delete_book
+In config/urls.py,
+ import include and add path('', include('books.urls')) to connect the app's URLs to the main project.
+
+15.Books --> templates--> books(folder)--> HTML files #Create the HTML templates
+books/
+    templates/
+        books/
+            book_list.html
+            add_book.html
+            update_book.html
+            delete_book.html
+
+16. Register the model Admin 
+Open books/admin.py
+	add:	
+	from django.contrib import admin
+	from .models import Book
+
+	admin.site.register(Book)
+
+ 
+17.python manage.py createsuperuser #Terminal->Create an administrator account
+18. python manage.py runserver #Run and test the website
+
+19. Open the addresses in your browser:
+
+Test all four operations: add a book, view the list, edit a book and delete a book.
+
+ project folder structure
+
+book_management_system/
+    .venv/
+    config/
+        __init__.py
+        settings.py
+        urls.py
+        asgi.py
+        wsgi.py
+    books/
+        migrations/
+        templates/
+            books/
+                book_list.html
+                add_book.html
+                update_book.html
+                delete_book.html
+        __init__.py
+        admin.py
+        apps.py
+        forms.py
+        models.py
+        tests.py
+        urls.py
+        views.py
+    db.sqlite3
+    manage.py
+
+Quick checklist
+☐ Create the project folder and open it in VS Code
+☐ Create and activate the virtual environment
+☐ Install Django and check its version
+☐ Create the Django project and books app
+☐ Register the app in settings.py
+☐ Create the Book model
+☐ Run migrations
+☐ Create the form, views and URLs
+☐ Create all four HTML templates
+☐ Register Book in Django Admin
+☐ Run the server and test CRUD operations
