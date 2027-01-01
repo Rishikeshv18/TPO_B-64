@@ -1,0 +1,16 @@
+product_id,product_name,category,price_inr,availability
+1,Espresso,Coffee,80,Available
+2,Cappuccino,Coffee,120,Available
+3,Cafe Latte,Coffee,130,Available
+4,Americano,Coffee,100,Available
+5,Masala Tea,Tea,40,Available
+6,Green Tea,Tea,60,Available
+7,Cold Coffee,Beverage,140,Available
+8,Fresh Lime Soda,Beverage,90,Available
+9,Veg Sandwich,Snacks,110,Available
+10,Cheese Burger,Snacks,160,Available
+11,French Fries,Snacks,100,Available
+12,Margherita Pizza,Main Course,220,Available
+13,Paneer Wrap,Main Course,180,Available
+14,Chocolate Brownie,Dessert,120,Available
+15,Chocolate Muffin,Dessert,90,Available
